@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useState } from "react";
 import "../styles/ArtworkGallery.css";
 
@@ -108,14 +109,16 @@ function ArtworkGallery({ artworks }) {
             <div className="artwork-gallery__lightbox-info">
               <p>{selectedArtwork.title}</p>
 
-              {selectedArtwork.year && <p>{selectedArtwork.year}</p>}
-
               {selectedArtwork.technique && (
                 <p>{selectedArtwork.technique}</p>
               )}
 
               {selectedArtwork.dimensions && (
                 <p>{selectedArtwork.dimensions}</p>
+              )}
+
+              {selectedArtwork.year && (
+                <p>{selectedArtwork.year}</p>
               )}
             </div>
           </div>
