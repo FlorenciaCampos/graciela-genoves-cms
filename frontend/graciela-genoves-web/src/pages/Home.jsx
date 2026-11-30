@@ -1,8 +1,8 @@
+
 import { Link } from "react-router-dom";
 import {
   FaInstagram,
   FaFacebookF,
-  FaWhatsapp,
 } from "react-icons/fa";
 
 import homeImage from "../assets/home.jpg";
@@ -133,15 +133,6 @@ function Home() {
               aria-label="Facebook"
             >
               <FaFacebookF />
-            </a>
-
-            <a
-              href="https://wa.me/5491133672622"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="WhatsApp"
-            >
-              <FaWhatsapp />
             </a>
           </div>
 
