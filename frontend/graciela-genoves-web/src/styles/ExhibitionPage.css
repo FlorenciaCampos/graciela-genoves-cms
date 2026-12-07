@@ -10,6 +10,12 @@
   font-family: "Roboto Condensed", sans-serif;
 }
 
+/* PANTALLA DE CARGA */
+
+.exhibition-page.exhibition-page--loading {
+  padding: 0;
+}
+
 /* VOLVER */
 
 .exhibition-page__back {

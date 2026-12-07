@@ -1,6 +1,8 @@
+
 import { useEffect, useState } from "react";
 
 import ArtworkGallery from "../components/ArtworkGallery";
+import LoadingScreen from "../components/LoadingScreen";
 import { getArtworks } from "../services/api";
 
 import "../styles/ArtworksPage.css";
@@ -47,7 +49,7 @@ function ArtworksPage({ category }) {
     return (
       <div className="artworks-page">
         <main className="artworks-page__content">
-          <p className="artworks-page__status">Cargando obras...</p>
+          <LoadingScreen type="artworks" />
         </main>
       </div>
     );

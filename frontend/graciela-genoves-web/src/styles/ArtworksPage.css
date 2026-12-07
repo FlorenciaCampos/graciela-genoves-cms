@@ -1,3 +1,4 @@
+
 .artworks-page {
   min-height: 100vh;
 }
@@ -5,6 +6,12 @@
 .artworks-page__content {
   margin-left: 190px;
   padding: 55px 45px 80px;
+}
+
+/* PANTALLA DE CARGA */
+
+.artworks-page__content:has(.loading-screen) {
+  padding: 0;
 }
 
 /* TABLET */
@@ -15,6 +22,10 @@
     padding-right: 30px;
     padding-left: 30px;
   }
+
+  .artworks-page__content:has(.loading-screen) {
+    padding: 0;
+  }
 }
 
 /* CELULAR */
@@ -23,5 +34,9 @@
   .artworks-page__content {
     margin-left: 0;
     padding: 35px 20px 50px;
+  }
+
+  .artworks-page__content:has(.loading-screen) {
+    padding: 0;
   }
 }

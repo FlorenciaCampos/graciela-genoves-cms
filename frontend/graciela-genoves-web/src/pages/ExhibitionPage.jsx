@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
+import LoadingScreen from "../components/LoadingScreen";
 import { getExhibitionBySlug } from "../services/api";
 import useLanguage from "../context/useLanguage";
 import "../styles/ExhibitionPage.css";
@@ -21,7 +22,6 @@ function ExhibitionPage() {
       curator: "Curaduría",
       curatorialText: "Descargar texto curatorial",
       catalog: "Descargar catálogo",
-      loading: "Cargando exposición...",
       error: "No se pudo cargar la exposición.",
       notFound: "Exposición no encontrada.",
       close: "Cerrar",
@@ -34,7 +34,6 @@ function ExhibitionPage() {
       curator: "Curated by",
       curatorialText: "Download curatorial text",
       catalog: "Download catalog",
-      loading: "Loading exhibition...",
       error: "Could not load the exhibition.",
       notFound: "Exhibition not found.",
       close: "Close",
@@ -170,9 +169,13 @@ function ExhibitionPage() {
     showNext,
   ]);
 
+  /* PANTALLA DE CARGA */
+
   if (loading) {
     return (
-      <p className="exhibition-page__status">{t.loading}</p>
+      <section className="exhibition-page exhibition-page--loading">
+        <LoadingScreen type="exhibitions" />
+      </section>
     );
   }
 

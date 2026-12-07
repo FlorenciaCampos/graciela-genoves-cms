@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
+import LoadingScreen from "../components/LoadingScreen";
 import { getExhibitions } from "../services/api";
 import useLanguage from "../context/useLanguage";
 import "../styles/Exposiciones.css";
@@ -24,7 +25,6 @@ function Exhibiciones() {
       curatorialText: "Descargar texto curatorial",
       catalog: "Descargar catálogo",
       view: "Ver exposición",
-      loading: "Cargando exposiciones...",
       error: "No se pudieron cargar las exposiciones.",
       empty: "No hay exposiciones disponibles.",
     },
@@ -37,7 +37,6 @@ function Exhibiciones() {
       curatorialText: "Download curatorial text",
       catalog: "Download catalog",
       view: "View exhibition",
-      loading: "Loading exhibitions...",
       error: "Could not load exhibitions.",
       empty: "No exhibitions available.",
     },
@@ -83,6 +82,16 @@ function Exhibiciones() {
       : yearA - yearB;
   });
 
+  /* PANTALLA DE CARGA */
+
+  if (loading) {
+    return (
+      <section className="exposiciones exposiciones--loading">
+        <LoadingScreen type="exhibitions" />
+      </section>
+    );
+  }
+
   return (
     <section className="exposiciones">
       <div className="exposiciones__header">
@@ -107,12 +116,6 @@ function Exhibiciones() {
           </select>
         </div>
       </div>
-
-      {loading && (
-        <p className="exposiciones__message">
-          {t.loading}
-        </p>
-      )}
 
       {!loading && error && (
         <p className="exposiciones__message" role="alert">

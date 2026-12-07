@@ -10,6 +10,12 @@
   font-family: "Roboto Condensed", sans-serif;
 }
 
+/* PANTALLA DE CARGA */
+
+.exposiciones.exposiciones--loading {
+  padding: 0;
+}
+
 /* ENCABEZADO */
 
 .exposiciones__header {
